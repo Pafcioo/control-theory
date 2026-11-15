@@ -15,7 +15,7 @@ def prad_r2(u_c):
     return 0.25 * u_c / (5.0 - u_c)
 
 
-def model(t, stan, u):
+def obwod_model(t, stan, u):
     """Pochodne stanów [i1, u_c] dla stałego napięcia wejściowego u."""
     i1, u_c = stan
     i2 = i1 - prad_r2(u_c)
@@ -33,7 +33,7 @@ def main():
 
     for u in [2.0,-2.0]:
         sol = solve_ivp(
-            model,
+            obwod_model,
             t_span=(0.0, 2.0),
             y0=[0.0, 0.0],
             args=(u,),
